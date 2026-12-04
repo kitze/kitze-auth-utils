@@ -1,0 +1,350 @@
+<!-- readme-sync:repo:start -->
+# kitze-auth-utils
+
+Zero-dependency TypeScript auth & security utilities: 60s/5-hr verification email resend limiter, open-redirect-proof post-auth redirect sanitizer, credential/PII error redactor, and auth error code message mapping.
+<!-- readme-sync:repo:end -->
+
+<!-- readme-sync:header:start -->
+<p>
+  <a href="https://kitze.io/?ref=kitze%2Fkitze-auth-utils"><img src="https://unavatar.io/x/thekitze" align="left" hspace="12" width="64" height="64" alt="Kitze"></a>
+  <strong>Made by <a href="https://kitze.io/?ref=kitze%2Fkitze-auth-utils">Kitze</a></strong><br>
+  <a href="https://kitze.io/?ref=kitze%2Fkitze-auth-utils">kitze.io</a> · <a href="https://x.com/thekitze?ref=kitze%2Fkitze-auth-utils">X</a> · <a href="https://youtube.com/kitze?ref=kitze%2Fkitze-auth-utils">YouTube</a>
+</p>
+<br clear="all">
+
+
+<h3>More projects by Kitze</h3>
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://pwn.watch/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/pwn-watch.png" width="48" height="48" alt="pwn.watch logo"></a><br>
+      <strong><a href="https://pwn.watch/?ref=kitze%2Fkitze-auth-utils">pwn.watch</a></strong><br>
+      Live security incidents: CVEs, patch status, fixed versions and advisories.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://flavors.design/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/flavors.png" width="48" height="48" alt="flavors.design logo"></a><br>
+      <strong><a href="https://flavors.design/?ref=kitze%2Fkitze-auth-utils">flavors.design</a></strong><br>
+      Copy-pasteable design flavors. Pick a vibe, hand the markdown to your agent.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://gifs.so/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/gifs-so.png" width="48" height="48" alt="gifs.so logo"></a><br>
+      <strong><a href="https://gifs.so/?ref=kitze%2Fkitze-auth-utils">gifs.so</a></strong><br>
+      Search, copy, and download reaction GIFs.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://shipper.so/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/shipper.png" width="48" height="48" alt="Shipper logo"></a><br>
+      <strong><a href="https://shipper.so/?ref=kitze%2Fkitze-auth-utils">Shipper</a></strong><br>
+      Changelog, roadmap, feature requests and tasks for every product you ship.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://kanso.so/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/kanso.png" width="48" height="48" alt="Kanso logo"></a><br>
+      <strong><a href="https://kanso.so/?ref=kitze%2Fkitze-auth-utils">Kanso</a></strong><br>
+      One keyboard-first app for your todos, habits, routines, planner and saved stuff.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://healthmaxx.app/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/healthmaxx.png" width="48" height="48" alt="HealthMaxx logo"></a><br>
+      <strong><a href="https://healthmaxx.app/?ref=kitze%2Fkitze-auth-utils">HealthMaxx</a></strong><br>
+      One health log for everything you track: by hand, from wearables, or through your AI.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://zerotoshipped.com/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/zero-to-shipped.png" width="48" height="48" alt="Zero To Shipped logo"></a><br>
+      <strong><a href="https://zerotoshipped.com/?ref=kitze%2Fkitze-auth-utils">Zero To Shipped</a></strong><br>
+      A full-stack starter kit for web and mobile apps.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://sotto.to/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/sotto.png" width="48" height="48" alt="Sotto logo"></a><br>
+      <strong><a href="https://sotto.to/?ref=kitze%2Fkitze-auth-utils">Sotto</a></strong><br>
+      Voice-to-text for macOS. Local AI, one-time purchase.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://tinkerer.club/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/tinkerer-club.png" width="48" height="48" alt="Tinkerer Club logo"></a><br>
+      <strong><a href="https://tinkerer.club/?ref=kitze%2Fkitze-auth-utils">Tinkerer Club</a></strong><br>
+      A private community for builders, self-hosters, and AI tinkerers.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://sizzy.co/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/sizzy.png" width="48" height="48" alt="Sizzy logo"></a><br>
+      <strong><a href="https://sizzy.co/?ref=kitze%2Fkitze-auth-utils">Sizzy</a></strong><br>
+      The browser for web developers.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://supermac.io/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/supermac.png" width="48" height="48" alt="Supermac logo"></a><br>
+      <strong><a href="https://supermac.io/?ref=kitze%2Fkitze-auth-utils">Supermac</a></strong><br>
+      A macOS command center for everyday workflows.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://dmx.to/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/projects/kitze/dmx.png" width="48" height="48" alt="DMX logo"></a><br>
+      <strong><a href="https://dmx.to/?ref=kitze%2Fkitze-auth-utils">DMX</a></strong><br>
+      A focused desktop client for X.
+    </td>
+  </tr>
+</table>
+
+<h3>Support this project</h3>
+<p>
+  <a href="https://buymeacoffee.com/kitze?ref=kitze%2Fkitze-auth-utils"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="143" height="40" alt="Buy me a coffee"></a>
+  &nbsp;
+  <a href="https://github.com/sponsors/kitze?ref=kitze%2Fkitze-auth-utils"><img src="https://img.shields.io/badge/GitHub_Sponsors-EA4AAA?style=for-the-badge&amp;logo=githubsponsors&amp;logoColor=white" width="246" height="40" alt="Sponsor on GitHub"></a>
+</p>
+
+<h3>Sponsors</h3>
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://matte.app/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/4193d8ef8f8b0660107703fe/66b20a60c4d9e1da3d999efe862e86f600ebb5a4ffa3a8b63f40a507fef91f66.webp" width="40" alt="Matte logo"></a><br>
+      <strong><a href="https://matte.app/?ref=kitze%2Fkitze-auth-utils">Matte</a></strong><br>
+      3D mockups and screen recordings with pro-level video editing
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://postiz.com/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/50b4a915f9c47b5328b97281/b08730d86b240100fd72d42b828923856d14d82d50eb5698b99cf8e2ca125288.webp" width="40" alt="Postiz logo"></a><br>
+      <strong><a href="https://postiz.com/?ref=kitze%2Fkitze-auth-utils">Postiz</a></strong><br>
+      Agentic social scheduler for GIFs!
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://screenshotone.com/?ref=kitze%2Fkitze-auth-utils"><img src="https://screenshotone.com/logo.png" width="40" alt="ScreenshotOne logo"></a><br>
+      <strong><a href="https://screenshotone.com/?ref=kitze%2Fkitze-auth-utils">ScreenshotOne</a></strong><br>
+      The best screenshot API for developers and agents
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://www.ether.fi/ai-connector?utm_source=kitze&amp;utm_medium=sponsorship&amp;utm_campaign=ai_connector&amp;utm_content=sponsor_slot&amp;ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/etherfi.png" width="40" alt="ether.fi logo"></a><br>
+      <strong><a href="https://www.ether.fi/ai-connector?utm_source=kitze&amp;utm_medium=sponsorship&amp;utm_campaign=ai_connector&amp;utm_content=sponsor_slot&amp;ref=kitze%2Fkitze-auth-utils">ether.fi</a></strong><br>
+      a neobank with a built in ai-connector, build your own frontend to your finance with claude, chatgpt or your LLM of choice! Feedback always welcome!
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://openprose.ai/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/openprose.png" width="40" alt="OpenProse logo"></a><br>
+      <strong><a href="https://openprose.ai/?ref=kitze%2Fkitze-auth-utils">OpenProse</a></strong><br>
+      Reliable, event-driven multiagent workflows — in Markdown.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://opentweet.io/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/opentweet.png" width="40" alt="OpenTweet logo"></a><br>
+      <strong><a href="https://opentweet.io/?ref=kitze%2Fkitze-auth-utils">OpenTweet</a></strong><br>
+      Agentic X (Twitter) autopilot.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://appsumo.com/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/appsumo.png" width="40" alt="AppSumo logo"></a><br>
+      <strong><a href="https://appsumo.com/?ref=kitze%2Fkitze-auth-utils">AppSumo</a></strong><br>
+      1M+ entrepreneurs use AppSumo to find the best deals on software for their business. One-time payments, lifetime access.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://teamspartan.io/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/team-spartan.png" width="40" alt="Team Spartan by CONFLICT logo"></a><br>
+      <strong><a href="https://teamspartan.io/?ref=kitze%2Fkitze-auth-utils">Team Spartan by CONFLICT</a></strong><br>
+      Know what matters. Get it fixed. Experience spans high-traffic consumer platforms, cloud infrastructure, and security — built under real operational pressure.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://www.strix.ai/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/strix.png" width="40" alt="Strix logo"></a><br>
+      <strong><a href="https://www.strix.ai/?ref=kitze%2Fkitze-auth-utils">Strix</a></strong><br>
+      Hack yourself before the bad guys do. Open source (70k+ stars on Github)
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://maplevc.com/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/maple-vc.jpg" width="40" alt="Maple VC logo"></a><br>
+      <strong><a href="https://maplevc.com/?ref=kitze%2Fkitze-auth-utils">Maple VC</a></strong><br>
+      We&#39;re 3 operators (digitalocean, uber, shopify) turned investors who write first checks into folks with ambition to build global businesses.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://www.theinfluencer.ai/?ref=kitze%2Fkitze-auth-utils"><img src="https://www.theinfluencer.ai/logos/the-influencer-ai-logo-1024.png" width="40" alt="The Influencer AI logo"></a><br>
+      <strong><a href="https://www.theinfluencer.ai/?ref=kitze%2Fkitze-auth-utils">The Influencer AI</a></strong><br>
+      AI influencer generator: create a realistic influencer from traits or your photos, then make photos, talking videos and UGC ads with the same face every time.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://pluginboard.ai/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/pluginboard.png" width="40" alt="Pluginboard logo"></a><br>
+      <strong><a href="https://pluginboard.ai/?ref=kitze%2Fkitze-auth-utils">Pluginboard</a></strong><br>
+      Find the right plugins for your AI agents. Plugins, skills and step-by-step recipes for Claude, ChatGPT, Grokbot, Muse, Gemini and more.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://file.cafe/?ref=kitze%2Fkitze-auth-utils"><img src="https://file.cafe/brand/icon-512.png" width="40" alt="file.cafe logo"></a><br>
+      <strong><a href="https://file.cafe/?ref=kitze%2Fkitze-auth-utils">file.cafe</a></strong><br>
+      Free, instant file sharing.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://linkdr.com/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/linkdr.png" width="40" alt="LinkDR logo"></a><br>
+      <strong><a href="https://linkdr.com/?ref=kitze%2Fkitze-auth-utils">LinkDR</a></strong><br>
+      Link building that works: real backlinks from hundreds of high-DR sites, done for you or self-serve.
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://synteq.com/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/synteq.png" width="40" alt="Synteq logo"></a><br>
+      <strong><a href="https://synteq.com/?ref=kitze%2Fkitze-auth-utils">Synteq</a></strong><br>
+      The cloud, built for developers.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://kraken.io/?ref=kitze%2Fkitze-auth-utils"><img src="https://media.gifs.so/sponsors/kitze-io/kraken-io.png" width="40" alt="Kraken.io logo"></a><br>
+      <strong><a href="https://kraken.io/?ref=kitze%2Fkitze-auth-utils">Kraken.io</a></strong><br>
+      We optimize your images, to save you bandwidth, make your websites faster, make your customers less frustrated, and reduce your CDN costs.
+    </td>
+    <td width="67%" colspan="2" valign="top">
+      <strong><a href="https://www.kitze.io/sponsors?ref=kitze%2Fkitze-auth-utils">Your product here</a></strong><br>
+      Reach developers in every kitze repo.
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<hr>
+
+<br>
+<!-- readme-sync:header:end -->
+
+# @kitze/auth-utils
+
+Zero-dependency, runtime-agnostic TypeScript security & authentication utilities. Works in Node.js, Edge runtimes, and browsers — zero `next/*`, `tRPC`, or UI library imports. Companion to [`laravel-rust-auth-guard`](https://github.com/kitze/laravel-rust-auth-guard).
+
+## Features
+
+- **Verification Email Resend Limiter:**
+  - Enforces a 60-second cooldown and 5-per-hour rolling window (`getVerificationEmailResendStatus`), human-readable wait copy (`getVerificationEmailResendBlockMessage`), safe JSON preferences reader, and a storage-agnostic `createVerificationEmailResendGuard`.
+- **Open-Redirect-Proof Post-Auth Redirects:**
+  - `sanitizePostAuthRedirect` and `postAuthRedirect` reject absolute URLs, protocol-relative `//` paths, backslashes, ASCII control characters, non-root-relative paths, cross-origin URLs, and optional disallowed path prefixes (e.g. `/signin` redirect loops).
+- **Error Privacy & Secret/PII Redaction:**
+  - `redactErrorText`, `sanitizedError`, and `sanitizeUnknownError` scrub API keys (`zts_`, `sk_`, `phx_`, `phc_`, `polar_oat_`, `ghp_`, `gho_`, `plunk_`, `re_`, etc.), `Bearer`/`Basic` headers, database/HTTP credentials in URLs, sensitive named fields (`code`, `state`, `token`, `password`, `clientSecret`), and email addresses without mutating original `Error` instances.
+- **Auth Error Code Mapping:**
+  - `AUTH_ERROR_CODES`, `AUTH_ERROR_MESSAGES`, `translateAuthErrorCode`, `resolveAuthErrorMessage`, and toast-agnostic `createShowErrorMessage(showToast)` translating Better Auth / backend auth error codes into user-friendly copy.
+
+## Install
+
+```bash
+pnpm add @kitze/auth-utils
+# or
+npm install @kitze/auth-utils
+```
+
+## Usage
+
+### 1. Verification Email Resend Limiter
+
+```ts
+import {
+  getVerificationEmailResendBlockMessage,
+  getVerificationEmailResendStatus,
+} from "@kitze/auth-utils";
+
+const status = getVerificationEmailResendStatus(recentIsoTimestamps);
+if (!status.canResend) {
+  throw new Error(getVerificationEmailResendBlockMessage(status));
+}
+```
+
+### 2. Safe Post-Auth Redirect
+
+```ts
+import { postAuthRedirect, sanitizePostAuthRedirect } from "@kitze/auth-utils";
+
+const target = postAuthRedirect(window.location.search, {
+  fallback: "/app",
+  disallowPaths: ["/signin", "/signup"],
+});
+
+const safe = sanitizePostAuthRedirect("//evil.example/steal"); // "/app"
+```
+
+### 3. Error & Secret Redaction
+
+```ts
+import { redactErrorText, sanitizedError } from "@kitze/auth-utils";
+
+const safeErr = sanitizedError(err);
+console.error(safeErr); // API keys, Bearer/Basic tokens, DB URLs, and emails scrubbed
+```
+
+### 4. Auth Error Messages
+
+```ts
+import { createShowErrorMessage, resolveAuthErrorMessage } from "@kitze/auth-utils";
+
+const { title, description } = resolveAuthErrorMessage({
+  error: { code: "INVALID_EMAIL_OR_PASSWORD", message: "Try again" },
+});
+
+// Plug into any toast library (sonner, react-hot-toast, custom)
+const showAuthError = createShowErrorMessage((msg, opts) => toast.error(msg, opts));
+```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+<!-- readme-sync:footer:start -->
+<hr>
+<h3>More projects by Kitze</h3>
+<h4>Apps &amp; tools</h4>
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <strong><a href="https://perkz.to/?ref=kitze%2Fkitze-auth-utils">Perkz</a></strong><br>
+      Sell and manage access to private GitHub repositories.
+    </td>
+    <td width="33%" valign="top">
+      <strong><a href="https://justwrite.ink/?ref=kitze%2Fkitze-auth-utils">JustWrite</a></strong><br>
+      Distraction-free writing sprints for macOS, with time or word-count goals.
+    </td>
+    <td width="33%" valign="top">
+      <strong><a href="https://releaseflow.net/?ref=kitze%2Fkitze-auth-utils">Releaseflow</a></strong><br>
+      App updates and downloads.
+    </td>
+  </tr>
+  <tr>
+    <td width="100%" colspan="3" valign="top">
+      <strong><a href="https://passlock.to/?ref=kitze%2Fkitze-auth-utils">Passlock</a></strong><br>
+      A macOS password manager with time locks and unlock challenges.
+    </td>
+  </tr>
+</table>
+
+<h4>Open source</h4>
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <strong><a href="https://github.com/kitze/skillbox?ref=kitze%2Fkitze-auth-utils">Skillbox</a></strong><br>
+      A self-hosted, versioned skills library for AI agents.
+    </td>
+    <td width="33%" valign="top">
+      <strong><a href="https://github.com/kitze/unclutter?ref=kitze%2Fkitze-auth-utils">Unclutter</a></strong><br>
+      Remove page clutter with AI-powered, reusable browser rules.
+    </td>
+    <td width="33%" valign="top">
+      <strong><a href="https://github.com/kitze/pagegrade?ref=kitze%2Fkitze-auth-utils">PageGrade</a></strong><br>
+      Grade page clarity, writing, and on-page SEO.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <strong><a href="https://github.com/kitze/council?ref=kitze%2Fkitze-auth-utils">Council</a></strong><br>
+      Let your coding agents deliberate together before making a plan.
+    </td>
+    <td width="33%" valign="top">
+      <strong><a href="https://github.com/kitze/codexmaxx?ref=kitze%2Fkitze-auth-utils">CodexMaxx</a></strong><br>
+      Manage Codex accounts, usage, and active sessions on macOS.
+    </td>
+    <td width="33%" valign="top">
+      <strong><a href="https://github.com/kitze/react-hanger?ref=kitze%2Fkitze-auth-utils">React Hanger</a></strong><br>
+      A collection of useful React hooks.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <strong><a href="https://github.com/kitze/react-genie?ref=kitze%2Fkitze-auth-utils">React Genie</a></strong><br>
+      Animate React elements as they enter the viewport.
+    </td>
+    <td width="67%" colspan="2" valign="top">
+      <strong><a href="https://github.com/kitze/mobx-router?ref=kitze%2Fkitze-auth-utils">MobX Router</a></strong><br>
+      A simple router for MobX and React apps.
+    </td>
+  </tr>
+</table>
+
+<p><a href="https://kitze.io/projects?ref=kitze%2Fkitze-auth-utils">All projects</a> · <a href="https://github.com/kitze?ref=kitze%2Fkitze-auth-utils">GitHub</a> · <a href="https://x.com/thekitze?ref=kitze%2Fkitze-auth-utils">Follow on X</a> · <a href="https://youtube.com/kitze?ref=kitze%2Fkitze-auth-utils">YouTube</a></p>
+<!-- readme-sync:footer:end -->

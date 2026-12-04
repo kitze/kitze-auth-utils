@@ -1,0 +1,63 @@
+{
+  "name": "@kitze/auth-utils",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript auth & security utilities: 60s/5-hr verification email resend limiter, open-redirect-proof post-auth redirect sanitizer, credential/PII error redactor, and auth error code message mapping.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kitze <kristijan.mkd@gmail.com>",
+  "homepage": "https://github.com/kitze/kitze-auth-utils",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kitze/kitze-auth-utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kitze/kitze-auth-utils/issues"
+  },
+  "keywords": [
+    "auth",
+    "security",
+    "open-redirect",
+    "redaction",
+    "pii",
+    "rate-limit",
+    "better-auth",
+    "error-messages",
+    "zero-dependency",
+    "typescript",
+    "kitze"
+  ],
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
