@@ -1,7 +1,7 @@
 <!-- readme-sync:repo:start -->
-# kitze-auth-utils
+# kitze\-auth\-utils
 
-Zero-dependency TypeScript auth & security utilities: 60s/5-hr verification email resend limiter, open-redirect-proof post-auth redirect sanitizer, credential/PII error redactor, and auth error code message mapping.
+Zero\-dependency TypeScript auth &amp; security utilities: 60s/5\-hr verification email resend limiter, open\-redirect\-proof post\-auth redirect sanitizer, credential/PII error redactor, and auth error code message mapping\.
 <!-- readme-sync:repo:end -->
 
 <!-- readme-sync:header:start -->
