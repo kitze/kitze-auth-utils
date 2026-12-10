@@ -57,14 +57,30 @@ export const sanitizePostAuthRedirect = (
 
   try {
     const url = new URL(candidate, PARSE_ORIGIN);
-    if (url.origin !== PARSE_ORIGIN || !url.pathname.startsWith("/")) {
+    if (
+      url.origin !== PARSE_ORIGIN ||
+      !url.pathname.startsWith("/") ||
+      url.pathname.startsWith("//")
+    ) {
       return fallback;
     }
     if (matchesDisallowedPath(url.pathname, options.disallowPaths)) {
       return fallback;
     }
     const hash = options.preserveHash ? url.hash : "";
-    return `${url.pathname}${url.search}${hash}`;
+    const out = `${url.pathname}${url.search}${hash}`;
+    if (!out.startsWith("/") || out.startsWith("//")) {
+      return fallback;
+    }
+    const reparsed = new URL(out, PARSE_ORIGIN);
+    if (
+      reparsed.origin !== PARSE_ORIGIN ||
+      !reparsed.pathname.startsWith("/") ||
+      reparsed.pathname.startsWith("//")
+    ) {
+      return fallback;
+    }
+    return out;
   } catch {
     return fallback;
   }

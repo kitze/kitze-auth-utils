@@ -1,6 +1,6 @@
 {
   "name": "@kitze/auth-utils",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency TypeScript auth & security utilities: 60s/5-hr verification email resend limiter, open-redirect-proof post-auth redirect sanitizer, credential/PII error redactor, and auth error code message mapping.",
   "type": "module",
   "license": "MIT",
