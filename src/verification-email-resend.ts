@@ -109,8 +109,12 @@ export const getVerificationEmailResendStatus = (
   const lastSentAt = recentSendTimestamps.at(-1) ?? null;
   const cooldownEndsAt = lastSentAt !== null ? lastSentAt + cooldownMs : null;
   const hourlyLimitReached = recentSendTimestamps.length >= maxPerHour;
+  const expiringTimestamp =
+    maxPerHour > 0
+      ? recentSendTimestamps[recentSendTimestamps.length - maxPerHour]
+      : recentSendTimestamps.at(-1);
   const hourlyWindowEndsAt = hourlyLimitReached
-    ? (recentSendTimestamps[0] ?? 0) + windowMs
+    ? (expiringTimestamp ?? 0) + windowMs
     : null;
   const blockedUntil = Math.max(cooldownEndsAt ?? 0, hourlyWindowEndsAt ?? 0);
   const canResend = now >= blockedUntil;
@@ -144,12 +148,23 @@ export const getVerificationEmailResendBlockMessage = (
   status: VerificationEmailResendStatus,
   now: number = Date.now()
 ): string => {
-  if (status.canResend || !status.canResendAt) {
+  if (status.canResend) {
     return "You can resend the verification email now.";
   }
 
-  const waitMs = new Date(status.canResendAt).getTime() - now;
-  const waitSeconds = Math.max(1, Math.ceil(waitMs / 1000));
+  if (
+    !status.canResendAt ||
+    !Number.isFinite(Date.parse(status.canResendAt))
+  ) {
+    return "Please try again later.";
+  }
+
+  const waitMs = getVerificationEmailRetryAfterMs(status, now);
+  if (waitMs === 0) {
+    return "You can resend the verification email now.";
+  }
+
+  const waitSeconds = Math.ceil(waitMs / 1000);
 
   if (waitSeconds < 60) {
     return `Please wait ${waitSeconds} second${waitSeconds === 1 ? "" : "s"} before requesting another verification email.`;

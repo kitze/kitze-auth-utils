@@ -172,4 +172,100 @@ describe("verification email resend rate limiting", () => {
       "50 seconds"
     );
   });
+
+  it("computes the correct retry time when history exceeds maxPerHour", () => {
+    const sixTimestamps = Array.from({ length: 6 }, (_, index) =>
+      new Date(now - (6 - index) * 60_000).toISOString()
+    );
+    const status = getVerificationEmailResendStatus(sixTimestamps, now, {
+      maxPerHour: 5,
+    });
+    const secondOldest = Date.parse(sixTimestamps[1]!);
+    const expectedCanResendAt = new Date(
+      secondOldest + VERIFICATION_EMAIL_HOUR_MS
+    ).toISOString();
+
+    expect(status.canResend).toBe(false);
+    expect(status.canResendAt).toBe(expectedCanResendAt);
+    expect(
+      getVerificationEmailResendStatus(
+        sixTimestamps,
+        secondOldest + VERIFICATION_EMAIL_HOUR_MS,
+        { maxPerHour: 5 }
+      ).canResend
+    ).toBe(true);
+
+    const fiveTimestamps = sixTimestamps.slice(1);
+    const fiveStatus = getVerificationEmailResendStatus(fiveTimestamps, now, {
+      maxPerHour: 5,
+    });
+    expect(fiveStatus.canResendAt).toBe(
+      new Date(
+        Date.parse(fiveTimestamps[0]!) + VERIFICATION_EMAIL_HOUR_MS
+      ).toISOString()
+    );
+
+    const reducedLimitStatus = getVerificationEmailResendStatus(
+      sixTimestamps,
+      now,
+      { maxPerHour: 3 }
+    );
+    expect(reducedLimitStatus.canResendAt).toBe(
+      new Date(
+        Date.parse(sixTimestamps[3]!) + VERIFICATION_EMAIL_HOUR_MS
+      ).toISOString()
+    );
+  });
+
+  it("handles expired countdowns and malformed timestamps in block messages", () => {
+    expect(
+      getVerificationEmailResendBlockMessage(
+        {
+          canResend: false,
+          canResendAt: new Date(now).toISOString(),
+          maxPerHour: VERIFICATION_EMAIL_MAX_PER_HOUR,
+          sendsInLastHour: 1,
+        },
+        now
+      )
+    ).toBe("You can resend the verification email now.");
+
+    expect(
+      getVerificationEmailResendBlockMessage(
+        {
+          canResend: false,
+          canResendAt: new Date(now - 1).toISOString(),
+          maxPerHour: VERIFICATION_EMAIL_MAX_PER_HOUR,
+          sendsInLastHour: 1,
+        },
+        now
+      )
+    ).toBe("You can resend the verification email now.");
+
+    expect(
+      getVerificationEmailResendBlockMessage(
+        {
+          canResend: false,
+          canResendAt: new Date(now + 1).toISOString(),
+          maxPerHour: VERIFICATION_EMAIL_MAX_PER_HOUR,
+          sendsInLastHour: 1,
+        },
+        now
+      )
+    ).toContain("1 second ");
+
+    for (const invalidTimestamp of ["not-a-date", "", null]) {
+      expect(
+        getVerificationEmailResendBlockMessage(
+          {
+            canResend: false,
+            canResendAt: invalidTimestamp,
+            maxPerHour: VERIFICATION_EMAIL_MAX_PER_HOUR,
+            sendsInLastHour: 1,
+          },
+          now
+        )
+      ).toBe("Please try again later.");
+    }
+  });
 });

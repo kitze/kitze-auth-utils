@@ -118,6 +118,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const readString = (value: unknown): string | undefined =>
   typeof value === "string" && value.trim().length > 0 ? value : undefined;
 
+const readCode = (value: unknown): string | undefined =>
+  typeof value === "string" ? value.trim() || undefined : undefined;
+
 /**
  * Translates an auth error code to a user-friendly string, checking optional
  * `customMessages` first, then `AUTH_ERROR_MESSAGES`, and falling back to the raw code.
@@ -149,18 +152,18 @@ export const resolveAuthErrorMessage = (
   let description: string | undefined;
 
   if (typeof input === "string") {
-    code = input.trim().length > 0 ? input : fallbackTitle;
+    code = readCode(input) ?? fallbackTitle;
   } else if (isRecord(input)) {
     // Support Better Auth ErrorContext `{ error: { code, message } }`
     const nested = isRecord(input.error) ? input.error : undefined;
     if (nested) {
-      code = readString(nested.code);
+      code = readCode(nested.code);
       description = readString(nested.message);
     }
 
     // Fallback to top-level `{ code, message }` (e.g. direct API error or Error subclass)
     if (!code) {
-      code = readString(input.code);
+      code = readCode(input.code);
     }
     if (!description) {
       description = readString(input.message);

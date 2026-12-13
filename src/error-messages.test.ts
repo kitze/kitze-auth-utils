@@ -82,4 +82,42 @@ describe("auth error messages", () => {
       title: "Unknown error",
     });
   });
+
+  it("trims whitespace-padded error codes while preserving description whitespace", () => {
+    expect(resolveAuthErrorMessage("  INVALID_EMAIL  ")).toEqual({
+      code: "INVALID_EMAIL",
+      description: "Something went wrong",
+      title: "Invalid email address",
+    });
+
+    expect(
+      resolveAuthErrorMessage({
+        error: {
+          code: "\tINVALID_PASSWORD\n",
+          message: "  Keep leading/trailing spaces  ",
+        },
+      })
+    ).toEqual({
+      code: "INVALID_PASSWORD",
+      description: "  Keep leading/trailing spaces  ",
+      title: "Invalid password",
+    });
+
+    expect(
+      resolveAuthErrorMessage({
+        code: "  SESSION_EXPIRED ",
+        message: "  Please login  ",
+      })
+    ).toEqual({
+      code: "SESSION_EXPIRED",
+      description: "  Please login  ",
+      title: "Your session has expired, please sign in again",
+    });
+
+    expect(resolveAuthErrorMessage("   ")).toEqual({
+      code: "Unknown error",
+      description: "Something went wrong",
+      title: "Unknown error",
+    });
+  });
 });

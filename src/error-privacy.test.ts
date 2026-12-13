@@ -79,4 +79,79 @@ describe("error reporting privacy", () => {
     const fromString = sanitizeUnknownError("Token sk_test_abc leaked");
     expect(fromString.message).not.toContain("sk_test_abc");
   });
+
+  it("handles self-referencing, mutually circular, and deeply nested error causes without overflowing the stack", () => {
+    const selfRef = new Error("Self error for alice@example.com");
+    selfRef.cause = selfRef;
+    const cleanSelf = sanitizedError(selfRef);
+    expect(cleanSelf.message).toBe("Self error for [redacted-email]");
+    expect((cleanSelf.cause as Error).message).toBe("[Circular error cause]");
+
+    const first = new Error("First error");
+    const second = new Error("Second error", { cause: first });
+    first.cause = second;
+    const cleanCycle = sanitizedError(first);
+    expect(cleanCycle.message).toBe("First error");
+    expect((cleanCycle.cause as Error).message).toBe("Second error");
+    expect(((cleanCycle.cause as Error).cause as Error).message).toBe(
+      "[Circular error cause]"
+    );
+
+    let deep = new Error("Leaf");
+    for (let index = 0; index < 1000; index += 1) {
+      deep = new Error(`Level ${index}`, { cause: deep });
+    }
+    const cleanDeep = sanitizedError(deep);
+    expect(cleanDeep).toBeInstanceOf(Error);
+    let cursor: unknown = cleanDeep;
+    let depth = 0;
+    while (cursor instanceof Error && cursor.cause instanceof Error) {
+      cursor = cursor.cause;
+      depth += 1;
+    }
+    expect(depth).toBe(32);
+    expect((cursor as Error).message).toBe("[Error cause depth exceeded]");
+  });
+
+  it("handles non-string, empty, and absent error stacks without throwing or fabricating frames", () => {
+    const structuredStackError = new Error("Structured stack user@example.com");
+    Object.defineProperty(structuredStackError, "stack", {
+      configurable: true,
+      value: [],
+    });
+    const cleanStructured = sanitizedError(structuredStackError);
+    expect(cleanStructured).toBeInstanceOf(Error);
+    expect(cleanStructured.message).toBe("Structured stack [redacted-email]");
+    expect(cleanStructured.stack).toBeUndefined();
+
+    const emptyStackError = new Error("Empty stack");
+    emptyStackError.stack = "";
+    const cleanEmpty = sanitizedError(emptyStackError);
+    expect(cleanEmpty.stack).toBe("");
+
+    const missingStackError = new Error("Missing stack");
+    delete missingStackError.stack;
+    const cleanMissing = sanitizedError(missingStackError);
+    expect(cleanMissing.stack).toBeUndefined();
+  });
+
+  it("returns a fallback Error when sanitizeUnknownError receives unserializable values", () => {
+    const nullProtoCircular = Object.create(null) as Record<string, unknown>;
+    nullProtoCircular.self = nullProtoCircular;
+    const fromCircular = sanitizeUnknownError(nullProtoCircular);
+    expect(fromCircular).toBeInstanceOf(Error);
+    expect(fromCircular.message).toBe("Unknown non-serializable error");
+
+    const throwingObj = {
+      toJSON() {
+        throw new Error("toJSON failed");
+      },
+      toString() {
+        throw new Error("toString failed");
+      },
+    };
+    const fromThrowing = sanitizeUnknownError(throwingObj);
+    expect(fromThrowing).toBeInstanceOf(Error);
+    expect(fromThrowing.message).toBe("Unknown non-serializable error");
+  });
 });

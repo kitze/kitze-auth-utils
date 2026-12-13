@@ -63,19 +63,29 @@ export const redactErrorText = (
   return redacted;
 };
 
-/**
- * Returns a non-mutating clone of an `Error` with `message`, `stack`, and nested
- * `cause` errors scrubbed via `redactErrorText`.
- */
-export const sanitizedError = (
+const MAX_ERROR_CAUSE_DEPTH = 32;
+
+const sanitizeErrorInternal = (
   error: Error,
-  options: RedactErrorOptions = {}
+  options: RedactErrorOptions,
+  seen: WeakSet<Error>,
+  depth: number
 ): Error => {
+  if (seen.has(error)) {
+    return new Error("[Circular error cause]");
+  }
+  if (depth >= MAX_ERROR_CAUSE_DEPTH) {
+    return new Error("[Error cause depth exceeded]");
+  }
+
+  seen.add(error);
+
+  const cause = error.cause;
   const sanitizedCause =
-    error.cause instanceof Error
-      ? sanitizedError(error.cause, options)
-      : typeof error.cause === "string"
-        ? redactErrorText(error.cause, options)
+    cause instanceof Error
+      ? sanitizeErrorInternal(cause, options, seen, depth + 1)
+      : typeof cause === "string"
+        ? redactErrorText(cause, options)
         : undefined;
 
   const sanitized = new Error(
@@ -83,11 +93,25 @@ export const sanitizedError = (
     sanitizedCause !== undefined ? { cause: sanitizedCause } : undefined
   );
   sanitized.name = error.name;
-  if (error.stack) {
-    sanitized.stack = redactErrorText(error.stack, options);
+
+  const stack: unknown = error.stack;
+  if (typeof stack === "string") {
+    sanitized.stack = redactErrorText(stack, options);
+  } else {
+    delete sanitized.stack;
   }
+
   return sanitized;
 };
+
+/**
+ * Returns a non-mutating clone of an `Error` with `message`, `stack`, and nested
+ * `cause` errors scrubbed via `redactErrorText`.
+ */
+export const sanitizedError = (
+  error: Error,
+  options: RedactErrorOptions = {}
+): Error => sanitizeErrorInternal(error, options, new WeakSet(), 0);
 
 /**
  * Converts any unknown thrown value into a sanitized `Error`.
@@ -102,9 +126,17 @@ export const sanitizeUnknownError = (
   if (typeof error === "string") {
     return new Error(redactErrorText(error, options));
   }
+
+  let text: string;
   try {
-    return new Error(redactErrorText(JSON.stringify(error) ?? String(error), options));
+    text = JSON.stringify(error) ?? String(error);
   } catch {
-    return new Error(redactErrorText(String(error), options));
+    try {
+      text = String(error);
+    } catch {
+      text = "Unknown non-serializable error";
+    }
   }
+
+  return new Error(redactErrorText(text, options));
 };
